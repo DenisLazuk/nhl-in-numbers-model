@@ -1,4 +1,24 @@
-# НХЛ в цифрах — модель
+# NHL Prediction Model
+
+**[Model notes](https://hockeynumbers.app/model.html) · [Backtest code](scripts/backtest.py) · [Publishing app](https://github.com/DenisLazuk/nhl_analytics_app)**
+
+How often does a pregame model beat the simple rule of picking the home team? In **1,312 games in 2025–26**, the model picked the winner **53.8%** of the time, versus **52.2%** for the home-team rule. The difference was **1.6 percentage points**.
+
+![Historical evaluation from Hockey Numbers, showing model accuracy and the home-team baseline](docs/images/overview.png)
+
+## How to read the result
+
+The reported five-season average was **59.4% across 6,559 games**. The lower single-season result shows why a long-run average alone is a poor guide to next season. Both figures are historical backtests, not live performance guarantees.
+
+## From inputs to probabilities
+
+1. [Build a dated snapshot](scripts/nhl_etl_cli.py) from NHL data. MoneyPuck supplies expected goals.
+2. [Compare teams](scripts/nhl_predict.py) on even-strength play, special teams, goalkeeping, form and rest. Convert the weighted difference into a win probability.
+3. [Replay past games](scripts/backtest.py) using pregame inputs and compare picks with final results.
+
+**Try it.** With Python 3.12 and `requirements.txt` installed, run `python scripts/nhl_predict.py --date 2026-03-31`. This can download data. Without the local SQLite store, the script omits projected goalie and injury adjustments.
+
+## НХЛ в цифрах: модель
 
 Модель оценивает вероятность, кто скорее всего выиграет матч НХЛ, только по данным, которые были известны до игрового дня. Сравниваются хозяева и гости: ожидаемые голы в равных составах, голы без пустых ворот, спецбригады, сейвы, форма за 10 матчей, свой лёд, бэк-ту-бэк и гонка за плей-офф.
 
